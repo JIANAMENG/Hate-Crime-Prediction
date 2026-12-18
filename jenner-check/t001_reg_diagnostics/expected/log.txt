@@ -1,0 +1,33 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows with the same columns as HateCrimes_revised.xlsx, standing in for the PROC IMPORT at the top of project_final.sas */
+5          data hatecrime;
+6            infile datalines truncover;
+7            length state $ 20;
+8            input state $ income unemploy metro highschool noncitizen whitepov gini nonwhite unaffiliated registered incarcerate abolish officers uninsured sunny hatecrime;
+9            datalines;
+61         ;
+62         run;
+
+NOTE: The data set WORK.HATECRIME has 51 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         proc reg data=Hatecrime;
+65         model hatecrime = income	unemploy	metro	highschool	noncitizen	whitepov	gini	nonwhite	unaffiliated	registered	incarcerate	abolish	officers	uninsured	sunny
+66          / r influence vif p;
+67                   plot npp.*r.;  output out=goodness r=Res;
+68
+69         run;
+70         quit;
+NOTE: The data set WORK.GOODNESS has 51 observations and 18 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

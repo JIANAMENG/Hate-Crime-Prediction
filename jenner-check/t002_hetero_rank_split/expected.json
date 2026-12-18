@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-18T17:00:43.895361Z",
+  "_captured_run_id": "r_2b05db2cfc4d4423a113e01f03578adc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.HATECRIME has 51 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

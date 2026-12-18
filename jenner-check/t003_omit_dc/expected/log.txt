@@ -1,0 +1,51 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows with the same columns as HateCrimes_revised.xlsx, standing in for the PROC IMPORT at the top of project_final.sas */
+5          data hatecrime;
+6            infile datalines truncover;
+7            length state $ 20;
+8            input state $ income unemploy metro highschool noncitizen whitepov gini nonwhite unaffiliated registered incarcerate abolish officers uninsured sunny hatecrime;
+9            datalines;
+61         ;
+62         run;
+
+NOTE: The data set WORK.HATECRIME has 51 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         data subset;
+65         set work.Hatecrime;
+66         if state= 'District of Columbia' then delete;
+67         run;
+
+NOTE: There were 51 observations read from the data set WORK.HATECRIME.
+NOTE: The data set WORK.SUBSET has 51 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+68         proc print; title 'Omiting ob9';
+69         proc reg data=subset;
+
+NOTE: There were 51 observations read from the data set WORK.SUBSET.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70         model hatecrime = income	unemploy	metro	highschool	noncitizen	whitepov	gini	nonwhite	unaffiliated	registered	incarcerate	abolish	officers	uninsured	sunny
+71         ;
+72
+73         run;
+74         quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

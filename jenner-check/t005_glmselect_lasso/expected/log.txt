@@ -1,0 +1,31 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows with the same columns as HateCrimes_revised.xlsx, standing in for the PROC IMPORT at the top of project_final.sas */
+5          data hatecrime;
+6            infile datalines truncover;
+7            length state $ 20;
+8            input state $ income unemploy metro highschool noncitizen whitepov gini nonwhite unaffiliated registered incarcerate abolish officers uninsured sunny hatecrime;
+9            datalines;
+61         ;
+62         run;
+
+NOTE: The data set WORK.HATECRIME has 51 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         proc glmselect data=Hatecrime plot=all seed=123456; partition fraction(validate=0.3);
+65         model hatecrime = income	unemploy	metro	highschool	noncitizen	whitepov	gini	nonwhite	unaffiliated	registered	incarcerate	abolish	officers	uninsured	sunny
+66            / selection=lasso(stop=none choose=validate);
+67
+68         run;
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.35 seconds
+      
+
+69         quit;

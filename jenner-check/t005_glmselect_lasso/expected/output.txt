@@ -1,0 +1,79 @@
+                                                   The Jenner System               17:00 Friday, December 18, 2026     1
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information            
+
+                                       Data Set                   WORK.HATECRIME
+                                       Dependent Variable         hatecrime     
+                                       Selection Method           LASSO         
+                                       Stop Criterion             None          
+                                       Choose Criterion           Validation ASE
+                                       Effect Hierarchy Enforced  None          
+                                       Random Number Seed         123456        
+
+                                  Number of Observations Read                       51
+                                  Number of Observations Used                       51
+                                  Number of Observations Used for Training          36
+                                  Number of Observations Used for Validation        15
+
+                                                       Dimensions          
+
+                                             Number of Effects           16
+                                             Number of Parameters        16
+
+                                                LASSO Selection Summary                               
+
+                     Step  Effect Entered  Effect Removed  Number Effects In       ASE  Validation ASE
+                 --------  --------------  --------------  -----------------  --------  --------------
+                        0  Intercept                                       1    2.7887          0.4648
+                        1  gini                                            2    2.1459         0.3014*
+                        2  noncitizen                                      3    1.6103          0.4546
+                        3  officers                                        4    1.5318          0.5090
+                        4  income                                          5    1.3812          0.6028
+                        5  metro                                           6    1.3766          0.6061
+                        6  uninsured                                       7    1.3686          0.6101
+                        7  unaffiliated                                    8    0.9477          0.9468
+                        8  whitepov                                        9    0.8726          1.0788
+                        9  highschool                                     10    0.8480          1.1390
+                       10  abolish                                        11    0.7297          1.5514
+                       11  sunny                                          12    0.6993          1.7204
+                       12  incarcerate                                    13    0.6651          1.8409
+                       13  unemploy                                       14    0.6470          1.8831
+                       14  nonwhite                                       15    0.5499          2.4478
+                       15  registered                                     16    0.5472          2.5728
+
+                                              * Optimal Value of Criterion
+
+                                                     Selected Model                           
+
+                          The selected model, based on Validation ASE, is the model at Step 1.
+                          Effects: Intercept gini                                             
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   1        23.14025     23.14025     10.18
+                            Error                  34        77.25377      2.27217          
+                            Corrected Total        35       100.39402                       
+
+                                                Root MSE         1.50737
+                                                Dependent Mean   2.07028
+                                                R-Square          0.2305
+                                                Adj R-Sq          0.2079
+                                                AIC             69.48876
+                                                AICC            70.23876
+                                                SBC             34.65580
+                                                ASE (Train)      2.14594
+                                                ASE (Validate)   0.30144
+
+                                                  Parameter Estimates      
+
+                                             Parameter        DF   Estimate
+                                             ---------  --------  ---------
+                                             Intercept         1  -3.775963
+                                             gini              1  12.564304
+
+

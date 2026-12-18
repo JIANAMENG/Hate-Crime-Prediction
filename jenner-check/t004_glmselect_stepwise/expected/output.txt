@@ -1,0 +1,99 @@
+                                                   The Jenner System               17:00 Friday, December 18, 2026     1
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information                 
+
+                                   Data Set                        WORK.TRAINDATA    
+                                   Test Data Set                   WORK.TESTDATA     
+                                   Dependent Variable              hatecrime         
+                                   Selection Method                Stepwise          
+                                   Select Criterion                Significance Level
+                                   Stop Criterion                  Significance Level
+                                   Choose Criterion                AIC               
+                                   Entry Significance Level (SLE)  0.15              
+                                   Stay Significance Level (SLS)   0.15              
+                                   Effect Hierarchy Enforced       None              
+
+                                         Observation Profile for Analysis Data       
+
+                                   Number of Observations Read                     32
+                                   Number of Observations Used                     32
+                                   Number of Observations Used for Training        32
+
+                                           Observation Profile for Test Data  
+
+                                         Number of Observations Read        19
+                                         Number of Observations Used        19
+
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              abolish          2  0 1     
+
+                                                       Dimensions          
+
+                                             Number of Effects           16
+                                             Number of Parameters        17
+
+                                                  Stepwise Selection Summary                                                  
+
+    Step  Effect Entered  Effect Removed  Number Effects In  Number Parms In       AIC       ASE  Test ASE   F Value    Pr > F
+--------  --------------  --------------  -----------------  ---------------  --------  --------  --------  --------  --------
+       0  Intercept                                       1                1   71.7850    3.0596    0.5369      0.00    1.0000
+       1  gini                                            2                2   61.9300    2.1124    0.3315     13.45    0.0009
+       2  noncitizen                                      3                3   56.2120    1.6597    0.5097      7.91    0.0087
+       3  unaffiliated                                    4                4   53.6819    1.4406    0.7579      4.26    0.0484
+       4  incarcerate                                     5                5   52.3877    1.2997    1.0884      2.93    0.0985
+       5  income                                          6                6   46.8600    1.0272    1.7726      6.90    0.0143
+       6  metro                                           7                7  45.2830*    0.9186    2.2579      2.96    0.0979
+
+                                              * Optimal Value of Criterion
+
+     Selection stopped because the candidate for entry has SLE > 0.15 and the candidate for removal has SLS < 0.15.
+
+                                                      Stop Details                                  
+
+                    Candidate For  Effect     Candidate Significance            Compare Significance
+                    -------------  ---------  ----------------------  --------  --------------------
+                    Entry          uninsured                  0.3085     >                    0.1500
+                    Removal        metro                      0.0979     <                    0.1500
+
+                                                     Selected Model                             
+
+                        The selected model is the model at the last step (Step 6).              
+                        Effects: Intercept income metro noncitizen gini unaffiliated incarcerate
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   6        68.51176     11.41863      9.71
+                            Error                  25        29.39514      1.17581          
+                            Corrected Total        31        97.90690                       
+
+                                                Root MSE         1.08435
+                                                Dependent Mean   2.18981
+                                                R-Square          0.6998
+                                                Adj R-Sq          0.6277
+                                                AIC             45.28299
+                                                AICC            51.54386
+                                                SBC             21.54314
+                                                ASE (Train)      0.91860
+                                                ASE (Test)       2.25794
+
+                                                  Parameter Estimates                     
+
+                             Parameter           DF     Estimate  Standard Error   t Value
+                             ------------  --------  -----------  --------------  --------
+                             Intercept            1   -21.125131        3.940219     -5.36
+                             income               1  0.000060081     0.000021210      2.83
+                             metro                1    -2.298472        1.336693     -1.72
+                             noncitizen           1    31.211350       10.285034      3.03
+                             gini                 1    36.345326        6.066060      5.99
+                             unaffiliated         1     4.447268        2.222247      2.00
+                             incarcerate          1     0.003381        0.001100      3.07
+
+

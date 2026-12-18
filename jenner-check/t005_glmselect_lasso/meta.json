@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_glmselect_lasso",
+  "source_file": "project_final.sas",
+  "source_blob_sha": "5fd82da7a816f2ef74e25eb70e99f90ca01a503c",
+  "source_commit": "31e5cde14e7744241ccdb4c033a04ab3606f6104",
+  "notes": "PROC GLMSELECT lasso with a 30% validation partition (lines 90-92). PROC IMPORT of the Excel file replaced by a 51-row inline sample with the same column names; the analysis statements are unchanged."
+}
